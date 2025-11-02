@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sensor Working Animations</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .sensor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .sensor-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .sensor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .sensor-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            text-align: center;
+            color: #FFE4B5;
+        }
+
+        .sensor-animation {
+            width: 100%;
+            height: 200px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 15px;
+            border: 2px solid rgba(255,255,255,0.1);
+        }
+
+        .description {
+            font-size: 0.9rem;
+            line-height: 1.4;
+            opacity: 0.9;
+        }
+
+        /* Position Sensor Animation */
+        .position-target {
+            width: 30px;
+            height: 30px;
+            background: #ff6b6b;
+            border-radius: 50%;
+            position: absolute;
+            top: 85px;
+            animation: positionMove 3s ease-in-out infinite;
+        }
+
+        .position-sensor {
+            width: 60px;
+            height: 20px;
+            background: #4ecdc4;
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 10px;
+        }
+
+        .position-beam {
+            width: 3px;
+            height: 0;
+            background: #ffeb3b;
+            position: absolute;
+            left: 50%;
+            bottom: 40px;
+            transform: translateX(-50%);
+            animation: beamPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes positionMove {
+            0%, 100% { left: 20px; }
+            50% { left: 270px; }
+        }
+
+        @keyframes beamPulse {
+            0%, 100% { height: 0; opacity: 0; }
+            25%, 75% { height: 120px; opacity: 1; }
+        }
+
+        /* Motion/Occupancy Sensor */
+        .motion-person {
+            width: 40px;
+            height: 60px;
+            background: #ff9f43;
+            position: absolute;
+            top: 100px;
+            border-radius: 20px 20px 5px 5px;
+            animation: motionWalk 4s linear infinite;
+        }
+
+        .motion-waves {
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .wave {
+            width: 80px;
+            height: 80px;
+            border: 2px solid #00d2d3;
+            border-radius: 50%;
+            position: absolute;
+            animation: waveExpand 2s ease-out infinite;
+        }
+
+        .wave:nth-child(2) { animation-delay: 0.5s; }
+        .wave:nth-child(3) { animation-delay: 1s; }
+
+        @keyframes motionWalk {
+            0% { left: -50px; }
+            50% { left: 150px; }
+            100% { left: 350px; }
+        }
+
+        @keyframes waveExpand {
+            0% { transform: translateX(-50%) scale(0); opacity: 1; }
+            100% { transform: translateX(-50%) scale(2); opacity: 0; }
+        }
+
+        /* Velocity/Acceleration Sensor */
+        .velocity-object {
+            width: 40px;
+            height: 40px;
+            background: #e17055;
+            border-radius: 50%;
+            position: absolute;
+            top: 80px;
+            animation: velocityMove 2s ease-in-out infinite alternate;
+        }
+
+        .velocity-trail {
+            position: absolute;
+            top: 95px;
+            left: 45px;
+            width: 0;
+            height: 10px;
+            background: linear-gradient(90deg, transparent, #e17055);
+            animation: trailGrow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes velocityMove {
+            0% { left: 20px; transform: scale(1); }
+            100% { left: 250px; transform: scale(1.2); }
+        }
+
+        @keyframes trailGrow {
+            0% { width: 0; }
+            100% { width: 200px; }
+        }
+
+        /* Force/Pressure Sensor */
+        .force-platform {
+            width: 100px;
+            height: 20px;
+            background: #a29bfe;
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 5px;
+        }
+
+        .force-weight {
+            width: 60px;
+            height: 40px;
+            background: #fd79a8;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 5px;
+            animation: forcePress 3s ease-in-out infinite;
+        }
+
+        .force-indicator {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            width: 20px;
+            height: 80px;
+            background: linear-gradient(to top, #00b894, #fdcb6e, #e17055);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .force-level {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: #74b9ff;
+            animation: forceLevel 3s ease-in-out infinite;
+        }
+
+        @keyframes forcePress {
+            0%, 100% { top: 20px; }
+            50% { top: 120px; }
+        }
+
+        @keyframes forceLevel {
+            0%, 100% { height: 20%; }
+            50% { height: 80%; }
+        }
+
+        /* Flow Sensor */
+        .flow-pipe {
+            width: 200px;
+            height: 30px;
+            background: #636e72;
+            position: absolute;
+            top: 85px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .flow-liquid {
+            height: 100%;
+            background: linear-gradient(90deg, #00cec9, #0984e3);
+            animation: flowMove 2s linear infinite;
+            border-radius: 15px;
+        }
+
+        .flow-sensor-device {
+            width: 40px;
+            height: 50px;
+            background: #2d3436;
+            position: absolute;
+            top: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 5px;
+        }
+
+        @keyframes flowMove {
+            0% { width: 0%; margin-left: 0%; }
+            50% { width: 100%; margin-left: 0%; }
+            100% { width: 0%; margin-left: 100%; }
+        }
+
+        /* Acoustic Sensor */
+        .acoustic-source {
+            width: 40px;
+            height: 40px;
+            background: #fd79a8;
+            border-radius: 50%;
+            position: absolute;
+            top: 80px;
+            left: 50px;
+        }
+
+        .sound-wave {
+            position: absolute;
+            top: 85px;
+            left: 55px;
+            width: 30px;
+            height: 30px;
+            border: 3px solid #fdcb6e;
+            border-radius: 50%;
+            animation: soundExpand 1.5s ease-out infinite;
+        }
+
+        .sound-wave:nth-child(3) { animation-delay: 0.3s; }
+        .sound-wave:nth-child(4) { animation-delay: 0.6s; }
+
+        .acoustic-receiver {
+            width: 50px;
+            height: 30px;
+            background: #00b894;
+            position: absolute;
+            top: 85px;
+            right: 50px;
+            border-radius: 15px;
+        }
+
+        @keyframes soundExpand {
+            0% { transform: scale(0); opacity: 1; }
+            100% { transform: scale(4); opacity: 0; }
+        }
+
+        /* Humidity Sensor */
+        .humidity-air {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(116, 185, 255, 0.3), rgba(166, 206, 227, 0.3));
+        }
+
+        .water-molecule {
+            width: 8px;
+            height: 8px;
+            background: #74b9ff;
+            border-radius: 50%;
+            position: absolute;
+            animation: humidityFloat 3s ease-in-out infinite;
+        }
+
+        .water-molecule:nth-child(2) { top: 30px; left: 100px; animation-delay: 0.5s; }
+        .water-molecule:nth-child(3) { top: 80px; left: 200px; animation-delay: 1s; }
+        .water-molecule:nth-child(4) { top: 120px; left: 50px; animation-delay: 1.5s; }
+        .water-molecule:nth-child(5) { top: 60px; left: 250px; animation-delay: 2s; }
+
+        .humidity-sensor-device {
+            width: 60px;
+            height: 40px;
+            background: #a29bfe;
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 10px;
+        }
+
+        @keyframes humidityFloat {
+            0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.7; }
+            50% { transform: translateY(-20px) translateX(10px); opacity: 1; }
+        }
+
+        /* Light Sensor */
+        .light-source {
+            width: 50px;
+            height: 50px;
+            background: radial-gradient(circle, #fdcb6e, #e17055);
+            border-radius: 50%;
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: lightPulse 2s ease-in-out infinite;
+        }
+
+        .light-ray {
+            position: absolute;
+            top: 85px;
+            left: 50%;
+            width: 3px;
+            height: 80px;
+            background: linear-gradient(to bottom, #fdcb6e, transparent);
+            transform: translateX(-50%);
+            animation: rayFlicker 2s ease-in-out infinite;
+        }
+
+        .light-ray:nth-child(3) { transform: translateX(-50%) rotate(15deg); animation-delay: 0.2s; }
+        .light-ray:nth-child(4) { transform: translateX(-50%) rotate(-15deg); animation-delay: 0.4s; }
+
+        .light-sensor-device {
+            width: 60px;
+            height: 30px;
+            background: #00b894;
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 10px;
+        }
+
+        @keyframes lightPulse {
+            0%, 100% { transform: translateX(-50%) scale(1); box-shadow: 0 0 20px #fdcb6e; }
+            50% { transform: translateX(-50%) scale(1.1); box-shadow: 0 0 40px #fdcb6e; }
+        }
+
+        @keyframes rayFlicker {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* Camera Sensor */
+        .camera-body {
+            width: 80px;
+            height: 60px;
+            background: #2d3436;
+            position: absolute;
+            top: 70px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 10px;
+        }
+
+        .camera-lens {
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle, #74b9ff, #0984e3);
+            border-radius: 50%;
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            animation: lensFocus 3s ease-in-out infinite;
+        }
+
+        .camera-target {
+            width: 30px;
+            height: 30px;
+            background: #e17055;
+            position: absolute;
+            top: 30px;
+            right: 50px;
+            border-radius: 5px;
+            animation: targetMove 4s ease-in-out infinite;
+        }
+
+        .camera-field {
+            position: absolute;
+            top: 80px;
+            left: 130px;
+            width: 0;
+            height: 0;
+            border-left: 60px solid rgba(116, 185, 255, 0.3);
+            border-top: 30px solid transparent;
+            border-bottom: 30px solid transparent;
+            animation: fieldSweep 3s ease-in-out infinite;
+        }
+
+        @keyframes lensFocus {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes targetMove {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(30px); }
+        }
+
+        @keyframes fieldSweep {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.7; }
+        }
+
+        .controls {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .control-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 10px 20px;
+            margin: 0 10px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .control-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .paused * {
+            animation-play-state: paused !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔬 Interactive Sensor Working Animations</h1>
+        
+        <div class="sensor-grid" id="sensorGrid">
+            <!-- Position Sensor -->
+            <div class="sensor-card">
+                <h3 class="sensor-title">📍 Position Sensor</h3>
+                <div class="sensor-animation">
+                    <div class="position-target"></div>
+                    <div class="position-sensor"></div>
+                    <div class="position-beam"></div>
+                </div>
+                <p class="description">Uses laser/ultrasonic beams to measure distance and track object position. The beam reflects off the target to calculate precise positioning coordinates.</p>
+            </div>
+
+            <!-- Motion/Occupancy Sensor -->
+            <div class="sensor-card">
+                <h3 class="sensor-title">🚶 Motion & Occupancy Sensor</h3>
+                <div class="sensor-animation">
+                    <div class="motion-person"></div>
+                    <div class="motion-waves">
+                        <div class="wave"></div>
+                        <div class="wave"></div>
+                        <div class="wave"></div>
+                    </div>
+                </div>
+                <p class="description">PIR sensors detect infrared radiation from moving objects. Ultrasonic sensors emit sound waves that reflect off moving targets to detect presence and motion.</p>
+            </div>
+
+            <!-- Velocity/Acceleration Sensor -->
+            <div class="sensor-card">
+                <h3 class="sensor-title">⚡ Velocity & Acceleration Sensor</h3>
+                <div class="sensor-animation">
+                    <div class="velocity-object"></div>
+                    <div class="velocity-trail"></div>
+                </div>
+                <p class="description">Accelerometers measure changes in velocity using micro-electromechanical systems (MEMS). They detect acceleration forces in multiple axes for motion tracking.</p>
+            </div>
+
+            <!-- Force/Pressure Sensor -->
+            <div class="sensor-card">
+                <h3 class="sensor-title">⚖️ Force & Pressure Sensor</h3>
+                <div class="sensor-animation">
+                    <div class="force-weight"></div>
+                    <div class="force-platform"></div>
+                    <div class="force-indicator">
+                        <div class="force-level"></div>
+                    </div>
+                </div>
+                <p class="description">Load cells and strain gauges convert applied force into electrical signals. Pressure sensors measure force per unit area using piezoelectric or capacitive principles.</p>
+            </div>
+
+            <!-- Flow Sensor -->
+            <div class="sensor-card">
+                <h3 class="sensor-title">🌊 Flow Sensor</h3>
+                <div class="sensor-animation">
+                    <div class="flow-pipe">
+                        <div class="flow-liquid"></div>
+                    </div>
+                    <div class="flow-sensor-device"></div>
+                </div>
+                <p class="description">Measures fluid flow rate using turbine wheels, ultrasonic waves, or electromagnetic induction. Different methods suit various fluid types and flow conditions.</p>
+            </div>
+
+            <!-- Acoustic Sensor -->
+            <div class="sensor-card">
+                <h3 class="sensor-title">🔊 Acoustic Sensor</h3>
+                <div class="sensor-animation">
+                    <div class="acoustic-source"></div>
+                    <div class="sound-wave"></div>
+                    <div class="sound-wave"></div>
+                    <div class="sound-wave"></div>
+                    <div class="acoustic-receiver"></div>
+                </div>
+                <p class="description">Microphones convert sound waves into electrical signals. Ultrasonic sensors use high-frequency sound for distance measurement and object detection.</p>
+            </div>
+
+            <!-- Humidity Sensor -->
+            <div class="sensor-card">
+                <h3 class="sensor-title">💧 Humidity Sensor</h3>
+                <div class="sensor-animation">
+                    <div class="humidity-air"></div>
+                    <div class="water-molecule"></div>
+                    <div class="water-molecule"></div>
+                    <div class="water-molecule"></div>
+                    <div class="water-molecule"></div>
+                    <div class="water-molecule"></div>
+                    <div class="humidity-sensor-device"></div>
+                </div>
+                <p class="description">Capacitive sensors detect moisture by measuring changes in electrical capacitance. Resistive sensors change resistance based on humidity levels in the air.</p>
+            </div>
+
+            <!-- Light Sensor -->
+            <div class="sensor-card">
+                <h3 class="sensor-title">💡 Light Sensor</h3>
+                <div class="sensor-animation">
+                    <div class="light-source"></div>
+                    <div class="light-ray"></div>
+                    <div class="light-ray"></div>
+                    <div class="light-ray"></div>
+                    <div class="light-sensor-device"></div>
+                </div>
+                <p class="description">Photodiodes and phototransistors convert light intensity into electrical current. They respond to different wavelengths from visible light to infrared radiation.</p>
+            </div>
+
+            <!-- Camera Sensor -->
+            <div class="sensor-card">
+                <h3 class="sensor-title">📷 Camera Sensor</h3>
+                <div class="sensor-animation">
+                    <div class="camera-body">
+                        <div class="camera-lens"></div>
+                    </div>
+                    <div class="camera-target"></div>
+                    <div class="camera-field"></div>
+                </div>
+                <p class="description">CCD/CMOS sensors convert light into electrical charges through photoelectric effect. Each pixel captures light intensity to form digital images for computer vision applications.</p>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="control-btn" onclick="toggleAnimations()">⏸️ Pause/Resume All</button>
+            <button class="control-btn" onclick="resetAnimations()">🔄 Reset Animations</button>
+        </div>
+    </div>
+
+    <script>
+        let animationsPaused = false;
+        
+        function toggleAnimations() {
+            const grid = document.getElementById('sensorGrid');
+            animationsPaused = !animationsPaused;
+            
+            if (animationsPaused) {
+                grid.classList.add('paused');
+            } else {
+                grid.classList.remove('paused');
+            }
+        }
+        
+        function resetAnimations() {
+            const grid = document.getElementById('sensorGrid');
+            grid.classList.remove('paused');
+            animationsPaused = false;
+            
+            // Force reflow to restart animations
+            grid.style.animation = 'none';
+            grid.offsetHeight; // Trigger reflow
+            grid.style.animation = null;
+            
+            // Restart all child animations
+            const animatedElements = grid.querySelectorAll('*');
+            animatedElements.forEach(el => {
+                el.style.animation = 'none';
+                el.offsetHeight; // Trigger reflow
+                el.style.animation = null;
+            });
+        }
+        
+        // Add hover effects for sensor cards
+        document.querySelectorAll('.sensor-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-8px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+        
+        // Add click to focus on individual sensor
+        document.querySelectorAll('.sensor-card').forEach(card => {
+            card.addEventListener('click', function() {
+                // Remove focus from all cards
+                document.querySelectorAll('.sensor-card').forEach(c => {
+                    c.style.opacity = '0.6';
+                    c.style.transform = 'scale(0.95)';
+                });
+                
+                // Focus on clicked card
+                this.style.opacity = '1';
+                this.style.transform = 'scale(1.05)';
+                
+                // Reset after 3 seconds
+                setTimeout(() => {
+                    document.querySelectorAll('.sensor-card').forEach(c => {
+                        c.style.opacity = '1';
+                        c.style.transform = 'scale(1)';
+                    });
+                }, 3000);
+            });
+        });
+    </script>
+</body>
+</html>
